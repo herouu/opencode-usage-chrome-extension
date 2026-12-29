@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "OpenCode 用量",
+  "short_name": "OpenCode 用量",
+  "version": "1.0.0",
+  "description": "在 Chrome 工具栏显示 OpenCode Go 剩余额度徽标；点击查看 5 小时/本周/本月用量、重置倒计时与 Zen 余额（无需本地服务器）",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyqR8T5MfoUQA/Stnz8ZfVn8w6DT7VJjWINO0ccE04Ql8wpdFoQDu4kTKvUTdxrvhSC0sqsMFQe7/PyVPzZy0PU+VgnzBzkq7p2jTD6XzQvS+MVEFCgTKJ++hHPZh2Xmjo6bR9txgR1FJbprv59/lmOwi943FhWsUQqYkb7tF+FIqMs7VA5se+zhBxiYGrEftbOkRIrD5OwBwwT/gATeWPVG4AlFQz0mfexU9S0lsjXAFTGw8lR3HVUe3jg7ku7bwB9TpNOWdWNL/zTJBJhTP8IsG7BOkzOGqvZzBIz7XbPvcfdvEBbNkQoFDUVUq7a7D1TpHLbDjlP5d1CmBsYVMdwIDAQAB",
+  "permissions": [
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://opencode.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "OpenCode 用量",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

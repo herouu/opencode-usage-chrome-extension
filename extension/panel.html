@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 用量</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="panel">
+  <div class="app">
+    <section id="login-view" class="view" hidden>
+      <div class="login-card">
+        <div class="login-brand"><span class="logo-dot"></span><b>OpenCode</b><span class="badge">GO</span><span class="login-title">用量</span></div>
+        <p class="login-desc" id="login-desc">首次使用需要在扩展内授权登录 OpenCode 账号，用于直接读取 OpenCode Go 用量与 Zen 余额。登录凭据只保存在本机浏览器中，直接请求 opencode.ai，无需启动任何本地服务器。</p>
+        <button id="login-btn" class="btn primary" type="button">登录 OpenCode 账号</button>
+        <button id="reload-ext" class="btn ghost" type="button" hidden title="重新加载扩展以应用最新文件">重新加载扩展</button>
+        <div id="login-pending" class="pending" hidden>
+          <p>已在新标签页打开 OpenCode 授权页面，请确认代码并点击授权：</p>
+          <div class="code-row"><code id="login-code">XXXX-XXXX</code><button id="relogin-open" class="link-btn" type="button">重新打开授权页</button></div>
+          <p class="pending-status" id="login-status"><span class="spinner"></span>等待授权…</p>
+        </div>
+        <p class="login-error" id="login-error" hidden></p>
+        <p class="login-foot">授权页面域名：<code id="login-url">opencode.ai/console/device</code></p>
+      </div>
+    </section>
+
+    <section id="main-view" class="view" hidden>
+      <div id="card-host" aria-label="OpenCode 用量卡片"></div>
+      <div class="pop-foot">
+        <label for="badgeKey">工具栏徽标
+          <select id="badgeKey" title="选择工具栏图标上显示的额度">
+            <option value="fiveHour">5 小时滚动</option>
+            <option value="week">本周</option>
+            <option value="month">本月</option>
+            <option value="min">最低剩余窗口</option>
+          </select>
+        </label>
+        <span class="foot-links">
+          <a class="pop-link" id="panelLink" href="#" title="在新标签页打开完整用量面板">完整面板 ↗</a>
+          <a class="pop-link muted" id="logoutLink" href="#" title="清除本扩展保存的 OpenCode 登录凭据">退出登录</a>
+        </span>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

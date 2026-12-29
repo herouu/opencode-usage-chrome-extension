@@ -1,0 +1,124 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+html.light {
+  --bg: #eef2f7; --fg: #111827; --sub: #5b6472; --faint: #8b94a3;
+  --line: rgba(17, 24, 39, .14); --sel-bg: transparent; --link: #c2410c; --link-muted: #6b7280;
+  --card-shadow: 0 6px 22px rgba(15, 23, 42, .12);
+  --login-bg: linear-gradient(160deg, #ffffff 0%, #eef2f7 100%);
+  --login-border: rgba(17, 24, 39, .08);
+  --code-bg: rgba(17, 24, 39, .07);
+  --btn-bg: linear-gradient(135deg, #ff8a5b, #f0652f);
+  --btn-fg: #1a0d06;
+  --page-glow1: rgba(255, 122, 69, .16);
+  --page-glow2: rgba(52, 211, 153, .10);
+}
+html.dark {
+  --bg: #0d0f13; --fg: #f3f4f6; --sub: #9ca3af; --faint: #77808d;
+  --line: rgba(255, 255, 255, .16); --sel-bg: #171a20; --link: #ffb392; --link-muted: #8b94a3;
+  --card-shadow: 0 6px 22px rgba(0, 0, 0, .45);
+  --login-bg: linear-gradient(160deg, #22262e 0%, #101114 100%);
+  --login-border: rgba(255, 255, 255, .08);
+  --code-bg: rgba(255, 255, 255, .08);
+  --btn-bg: linear-gradient(135deg, #ff8a5b, #f0652f);
+  --btn-fg: #1a0d06;
+  --page-glow1: rgba(255, 122, 69, .18);
+  --page-glow2: rgba(52, 211, 153, .10);
+}
+
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 弹窗尺寸 */
+body.popup { width: 360px; overflow: hidden; }
+body.popup .app { width: 360px; }
+body.popup #card-host { width: 352px; height: 158px; margin: 4px 4px 0; border-radius: 16px; overflow: hidden; box-shadow: var(--card-shadow); }
+
+/* 独立面板页尺寸 */
+body.panel {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px;
+  background:
+    radial-gradient(900px 520px at 12% -10%, var(--page-glow1), transparent 62%),
+    radial-gradient(820px 520px at 95% 0%, var(--page-glow2), transparent 58%),
+    var(--bg);
+}
+body.panel .app { width: 600px; max-width: 100%; }
+body.panel #card-host { width: 576px; max-width: 100%; height: 252px; margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 55px rgba(0, 0, 0, .32); }
+body.panel #panelLink { display: none; }
+body.panel .pop-foot { padding: 14px 6px 0; font-size: 13px; }
+body.panel .pop-foot select { font-size: 13px; padding: 4px 6px; }
+body.panel .login-card { padding: 30px 32px; }
+
+.view[hidden] { display: none !important; }
+
+/* 底部栏 */
+.pop-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px 10px; font-size: 12px; line-height: 1.2; color: var(--sub);
+}
+.pop-foot label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pop-foot select {
+  appearance: auto; font: inherit; font-size: 12px; color: inherit; background: var(--sel-bg);
+  border: 1px solid var(--line); border-radius: 7px; padding: 3px 4px; cursor: pointer; outline: none;
+}
+.foot-links { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.pop-link { color: var(--link); text-decoration: none; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.pop-link:hover { text-decoration: underline; }
+.pop-link.muted { color: var(--link-muted); font-weight: 550; }
+
+/* 登录视图 */
+.login-card {
+  margin: 4px; padding: 22px 20px 18px; border-radius: 16px;
+  background: var(--login-bg); border: 1px solid var(--login-border);
+  box-shadow: var(--card-shadow);
+}
+body.panel .login-card { margin: 0; border-radius: 22px; box-shadow: 0 22px 55px rgba(0, 0, 0, .32); }
+.login-brand { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; }
+.login-brand .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff7a45; box-shadow: 0 0 0 3px rgba(255, 122, 69, .2); }
+.login-brand .badge {
+  font-size: 10px; font-weight: 700; letter-spacing: .07em; color: #c2410c;
+  background: rgba(255, 122, 69, .14); border: 1px solid rgba(255, 122, 69, .28);
+  padding: 1px 6px; border-radius: 99px;
+}
+html.dark .login-brand .badge { color: #ffb392; background: rgba(255, 122, 69, .16); border-color: rgba(255, 122, 69, .32); }
+.login-brand .login-title { font-weight: 600; color: var(--sub); }
+.login-desc { margin: 10px 0 14px; font-size: 12.5px; line-height: 1.65; color: var(--sub); }
+.btn {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: filter .15s, transform .1s, opacity .15s;
+}
+.btn.primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.primary:active { transform: scale(.98); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); margin-left: 8px; }
+.btn.ghost:hover { background: var(--code-bg); }
+.btn.ghost:active { transform: scale(.98); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.pending { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.6; color: var(--sub); }
+.pending p { margin: 0 0 6px; }
+.pending .code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 8px; }
+.pending code {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .06em;
+  color: var(--fg); background: var(--code-bg); border-radius: 8px; padding: 5px 10px;
+}
+.link-btn {
+  appearance: none; border: 0; background: transparent; color: var(--link); font: inherit; font-size: 12px; font-weight: 650;
+  cursor: pointer; padding: 2px 0; white-space: nowrap;
+}
+.link-btn:hover { text-decoration: underline; }
+.pending-status { margin: 0 !important; color: var(--sub); font-size: 12px; }
+.pending-status .spinner {
+  display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%;
+  border: 2px solid currentColor; border-top-color: transparent; vertical-align: -1px; animation: oc-spin .8s linear infinite;
+}
+@keyframes oc-spin { to { transform: rotate(360deg); } }
+.login-error { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #dc2626; }
+html.dark .login-error { color: #fca5a5; }
+.login-foot { margin: 10px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--faint); }
+.login-foot code { font-family: Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; color: var(--sub); }
